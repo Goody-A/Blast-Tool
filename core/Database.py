@@ -12,6 +12,7 @@ class DataBase :
         self.cur.execute(f"CREATE TABLE IF NOT EXISTS chatType(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT,key TEXT )")
         self.cur.execute(f"CREATE TABLE IF NOT EXISTS word(id INTEGER PRIMARY KEY AUTOINCREMENT,text TEXT,active INTEGER )")
         self.cur.execute(f"CREATE TABLE IF NOT EXISTS name(id INTEGER PRIMARY KEY AUTOINCREMENT,text TEXT,active INTEGER )")
+        self.cur.execute(f"CREATE TABLE IF NOT EXISTS braille(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,braille TEXT )")
         self.cur.execute(f"CREATE TABLE IF NOT EXISTS setting(id INTEGER PRIMARY KEY AUTOINCREMENT,key TEXT,value INTEGER )")
         self.conn.commit()
 
@@ -142,6 +143,24 @@ class DataBase :
         self.conn.commit()
 
 
+
+# -----------------------------------[Braille]----------------------------------
+
+    def get_braille(self,name):
+        self.cur.execute(f"SELECT * FROM braille WHERE name = ?",(name,))
+        return self.cur.fetchone()
+    def count_braille(self):
+        self.cur.execute(f"SELECT COUNT(*) FROM braille")
+        return self.cur.fetchone()[0]
+    def add_braille(self,name,braille):
+        self.cur.execute(f"INSERT INTO braille (name,braille) VALUES (?,?)",(name,braille))
+        self.conn.commit()
+    def delete_braille(self,name):
+        self.cur.execute(f"DELETE FROM braille WHERE name = ?",(name,))
+        self.conn.commit()
+    def load_braille(self):
+        self.cur.execute(f"SELECT * FROM braille ORDER BY id DESC")
+        return self.cur.fetchall()
 
 # -----------------------------------[config]----------------------------------
     

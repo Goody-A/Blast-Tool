@@ -21,6 +21,8 @@ class Engine:
         self.names = self.db.get_name()
         self.name_words = []
         self.normal_words= []
+        self.brailles= []
+        self.brailleSelect = None
         self.update_words()
         self.mainframe = None
         self.chatMood = ChatMood(self)
@@ -80,19 +82,35 @@ class Engine:
             key = self.db.get_chatType(self.chat_type)
             if key :
                 pyautogui.press(key[2])
+
             if self.chat_mood == 'word':
                 pyautogui.write(self.chatMood.wordGen())
                 # pyperclip.copy('☺')
                 # pyautogui.hotkey('ctrl', 'v')
             if self.chat_mood == 'hack':
                 pyautogui.write(self.chatMood.hackGen())
+
             if self.chat_mood == 'math':
                 pyautogui.write(self.chatMood.mathGen())
+
+            if self.chat_mood == 'braille':
+                if self.brailleSelect :
+                    b = self.db.get_braille(self.brailleSelect)[2]
+                    line = b.splitlines()
+                    for i in line :
+                        pyperclip.copy(i)
+                        if key:
+                            pyautogui.press(key[2])
+                        time.sleep(0.1)
+                        pyautogui.hotkey("ctrl","v")
+                        pyautogui.press("enter")
+                        time.sleep(0.05)
 
             if self.chat_mood == 'clock':
                 i = time.ctime().index(':')
                 time_m = time.ctime()[i-2:i+6]
                 pyautogui.write(time_m)
+
             pyautogui.press('enter')
         self.app.after(int(self.mainframe.sendTime.get()),self.start)
 
@@ -166,11 +184,14 @@ class Engine:
     def change_mood(self, app,mood):
         app.hackFrame.place_forget()
         app.mathFrame.place_forget()
+        app.brailleFrame.place_forget()
         self.chat_mood = mood
         if mood == "hack":
             app.hackFrame.place(x=10,y=240)
         if mood == "math":
             app.mathFrame.place(x=10,y=240)
+        if mood == "braille":
+            app.brailleFrame.place(x=10,y=240)
         
         
 
@@ -257,3 +278,23 @@ class Engine:
 
     def update_names(self):
         self.names = self.db.get_name()
+
+
+
+
+# ----------------------------------------braille-------------------------------
+
+    def brailleAdd(self,app):
+        self.db.add_braille(app.input.get(),app.body.get('1.0','end-1c'))
+        app.updatebraille()
+        app.updateInfo()
+        app.input.delete(0,'end')
+        app.body.delete('1.0','end')
+        self.update_braille()
+   
+    def update_braille(self):
+        self.brailles = self.db.load_braille()
+        self.mainframe.brailleTitle.configure(values=[i[1] for i in self.db.load_braille()])
+
+    def up_braille(self,e):
+        self.brailleSelect = e

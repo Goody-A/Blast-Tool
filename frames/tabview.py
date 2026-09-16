@@ -2,6 +2,7 @@ from customtkinter import *
 from .mainframe import MainFrame
 from .wordframe import WordFrame
 from .nameframe import NameFrame
+from .brailleframe import BrailleFrame
 from .style import Style
 class Tabview:
     def __init__(self,app):
@@ -28,6 +29,7 @@ class Tabview:
         self.mainframe = MainFrame(self.tabview.add("Main"),self.app.engine,self.app.db)
         WordFrame(self.tabview.add('Words'),self.app.engine,self.app.db)
         NameFrame(self.tabview.add("Names"), self.app.engine, self.app.db)
+        BrailleFrame(self.tabview.add("Braille"), self.app.engine, self.app.db)
         # tab3 = self.tabview.add("Setting")
 
         self.app.engine.mainframe = self.mainframe

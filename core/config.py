@@ -17,6 +17,7 @@ class Config:
         self.Subtraction()
         self.Multiplication()
         self.Division()
+        self.braille()
         self.sendTime()
 
 
@@ -189,4 +190,18 @@ class Config:
 
 
 
-# -----------------------[clock]--------------------------------
+# -----------------------[braille]--------------------------------
+    def braille(self,e=None):
+        key = self.db.get_config("braille")
+        if e != None:
+            if not key :
+                self.db.add_config("braille", e)
+            else :
+                self.db.update_value(e,'braille')
+        else :
+            if not key :
+                self.db.add_config("braille","")
+                key = self.db.get_config("braille")
+            print(key[2])
+            self.app.brailleTitle.set(key[2])
+            self.engine.up_braille(key[2])

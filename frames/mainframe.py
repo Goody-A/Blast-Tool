@@ -72,7 +72,7 @@ class MainFrame :
 
 
         self.moode_btn = CTkSegmentedButton(  frame,
-                                        values=['word','hack','math','clock'],
+                                        values=['word','hack','math','clock','braille'],
                                         fg_color='#1A1A1A',
                                         selected_color=self.style.Color01,
                                         selected_hover_color= self.style.Color02,
@@ -233,11 +233,25 @@ class MainFrame :
         self.MultiplicationSwitch.place(x=120,y=130)
         self.DivisionSwitch.place(x=120,y=170)
         self.range_math_input.set('10')
-
-
+# ---------------------------------------stiker frame ----------------------------------------
+        self.brailleFrame = CTkFrame(self.frame,
+                                  width=450,
+                                 fg_color="#3D3D3D",)
+        self.brailleTitle = CTkComboBox(self.brailleFrame,
+                        values=[i[1] for i in self.db.load_braille()],
+                        width=100,
+                        height=30,
+                        corner_radius=10,
+                        state='readonly',
+                        command=lambda e : (self.config.braille(e) ,engine.up_braille(e)))
+        self.brailleTitle.place(x=10,y=10)
+        
+# ------------------------------------------------------------------------------------------------
         self.config = Config(self,db,engine)
         if self.moode_btn.get()=='hack':
             self.hackFrame.place(x=10,y=240)
+        elif self.moode_btn.get()=='braille':
+            self.brailleFrame.place(x=10,y=240)
         elif self.moode_btn.get()=='math':
             self.mathFrame.place(x=10,y=240)
 
