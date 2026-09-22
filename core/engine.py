@@ -80,17 +80,19 @@ class Engine:
     def start(self):
         if self.run : 
             key = self.db.get_chatType(self.chat_type)
-            if key :
-                pyautogui.press(key[2])
-
             if self.chat_mood == 'word':
+                if key:
+                    pyautogui.press(key[2])
                 pyautogui.write(self.chatMood.wordGen())
-                # pyperclip.copy('☺')
-                # pyautogui.hotkey('ctrl', 'v')
+
             if self.chat_mood == 'hack':
+                if key:
+                    pyautogui.press(key[2])
                 pyautogui.write(self.chatMood.hackGen())
 
             if self.chat_mood == 'math':
+                if key:
+                    pyautogui.press(key[2])
                 pyautogui.write(self.chatMood.mathGen())
 
             if self.chat_mood == 'braille':
@@ -101,12 +103,14 @@ class Engine:
                         pyperclip.copy(i)
                         if key:
                             pyautogui.press(key[2])
-                        time.sleep(0.1)
+                        time.sleep(0.3)
                         pyautogui.hotkey("ctrl","v")
                         pyautogui.press("enter")
-                        time.sleep(0.05)
+                        time.sleep(0.03)
 
             if self.chat_mood == 'clock':
+                if key:
+                    pyautogui.press(key[2])
                 i = time.ctime().index(':')
                 time_m = time.ctime()[i-2:i+6]
                 pyautogui.write(time_m)
